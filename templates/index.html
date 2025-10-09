@@ -1,104 +1,28 @@
 <!DOCTYPE html>
-<html lang="en">
+<html>
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>eShopCo Staff Portal</title>
     <style>
-        body {
-            font-family: Arial, sans-serif;
-            max-width: 800px;
-            margin: 0 auto;
-            padding: 20px;
-            background-color: #f5f5f5;
-        }
-        .container {
-            background: white;
-            padding: 30px;
-            border-radius: 10px;
-            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
-        }
-        .btn {
-            background-color: #4285f4;
-            color: white;
-            padding: 12px 24px;
-            border: none;
-            border-radius: 4px;
-            cursor: pointer;
-            text-decoration: none;
-            display: inline-block;
-            margin: 10px 0;
-        }
-        .btn:hover {
-            background-color: #3367d6;
-        }
-        .user-info {
-            background: #f8f9fa;
-            padding: 15px;
-            border-radius: 5px;
-            margin: 20px 0;
-        }
-        .logout {
-            background-color: #dc3545;
-        }
-        .logout:hover {
-            background-color: #c82333;
-        }
+        body { font-family: Arial, sans-serif; background-color: #f4f4f4; text-align: center; padding-top: 50px; }
+        .container { background: white; padding: 20px; border-radius: 8px; box-shadow: 0 0 10px rgba(0,0,0,0.1); display: inline-block; }
+        h1 { color: #333; }
+        a { color: #007bff; text-decoration: none; }
+        a:hover { text-decoration: underline; }
     </style>
 </head>
 <body>
     <div class="container">
-        <h1>🏪 eShopCo Staff Portal</h1>
-        
         {% if user %}
-            <div class="user-info">
-                <h2>Welcome, {{ user.name }}!</h2>
-                <p><strong>Email:</strong> {{ user.email }}</p>
-                {% if user.picture %}
-                    <img src="{{ user.picture }}" alt="Profile Picture" width="50" height="50" style="border-radius: 50%;">
-                {% endif %}
-            </div>
-            
-            <div>
-                <h3>Portal Features:</h3>
-                <ul>
-                    <li>📊 Real-time Sales Dashboards</li>
-                    <li>📦 Inventory Management</li>
-                    <li>🎫 Customer Support Tickets</li>
-                </ul>
-            </div>
-            
-            <div>
-                <a href="/id_token" class="btn">Get ID Token (JSON)</a>
-                <a href="/protected" class="btn">Test Protected Route</a>
-                <a href="/logout" class="btn logout">Logout</a>
-            </div>
-            
-            {% if id_token %}
-            <div style="margin-top: 20px;">
-                <details>
-                    <summary>ID Token Preview (first 100 chars)</summary>
-                    <code style="word-break: break-all; background: #f1f1f1; padding: 10px; display: block; margin-top: 10px;">
-                        {{ id_token[:100] }}...
-                    </code>
-                </details>
-            </div>
-            {% endif %}
-            
+            <h1>Hello, {{ user.email }}!</h1>
+            <p>Welcome to the eShopCo Staff Portal.</p>
+            <p>
+                <a href="/id_token">Get ID Token</a> |
+                <a href="/logout">Logout</a>
+            </p>
         {% else %}
-            <h2>Secure Staff Login</h2>
-            <p>Access your eShopCo tools with Google Single Sign-On</p>
-            <a href="/login" class="btn">🔐 Login with Google</a>
-            
-            <div style="margin-top: 30px; padding: 15px; background: #e8f4fd; border-radius: 5px;">
-                <h3>Why Google SSO?</h3>
-                <ul>
-                    <li>✅ No passwords to remember</li>
-                    <li>🔒 Enhanced security</li>
-                    <li>⚡ Quick access</li>
-                    <li>🔐 Enterprise-grade protection</li>
-                </ul>
-            </div>
+            <h1>eShopCo Staff Portal</h1>
+            <p>Please log in to continue.</p>
+            <p><a href="/login">Login with Google</a></p>
         {% endif %}
     </div>
 </body>
